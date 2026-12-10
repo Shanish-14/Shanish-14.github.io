@@ -24,7 +24,7 @@ const year = document.querySelector("#current-year");
 if (year) year.textContent = String(new Date().getFullYear());
 
 const animatedSections = document.querySelectorAll(
-  ".section-grid, .section-heading-row, .project-intro, .certification-row, .contact-grid",
+  ".section-grid, .section-heading-row, .project-intro, .project-card, .certification-row, .contact-grid",
 );
 
 if ("IntersectionObserver" in window) {
@@ -43,4 +43,16 @@ if ("IntersectionObserver" in window) {
   animatedSections.forEach((section) => revealObserver.observe(section));
 } else {
   animatedSections.forEach((section) => section.classList.add("is-visible"));
+}
+
+const projectToggle = document.querySelector(".project-toggle");
+const projectDetails = document.querySelector("#stockwise-details");
+
+if (projectToggle && projectDetails) {
+  projectToggle.addEventListener("click", () => {
+    const isExpanded = projectToggle.getAttribute("aria-expanded") === "true";
+    projectToggle.setAttribute("aria-expanded", String(!isExpanded));
+    projectToggle.firstChild.textContent = isExpanded ? "View Project " : "Hide Project ";
+    projectDetails.hidden = isExpanded;
+  });
 }
