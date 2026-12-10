@@ -24,7 +24,7 @@ const year = document.querySelector("#current-year");
 if (year) year.textContent = String(new Date().getFullYear());
 
 const animatedSections = document.querySelectorAll(
-  ".section-grid, .section-heading-row, .project-intro, .project-card, .certification-row, .contact-grid",
+  ".section-grid, .section-heading-row, .project-intro, .certification-row, .contact-grid",
 );
 
 if ("IntersectionObserver" in window) {
